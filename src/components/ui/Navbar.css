@@ -1,0 +1,398 @@
+.scroll-background-placeHolder {
+    height: 10000px;
+    background-color: gray;
+    width: 100%;
+}
+
+/* Navbar.css - Complete styling for production-ready navbar */
+
+/* Base Navbar Styles */
+.navbar {
+  height: 70px;
+  padding: 0 15px;
+  z-index: 1050;
+  transition: all 0.3s ease;
+}
+
+/* Navbar Background States */
+.navbar-transparent {
+  background-color: transparent;
+  color: white;
+}
+
+.navbar-scrolled {
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+/* Wipe Animation Effect */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background-color: white;
+  z-index: -1;
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-scrolled::before {
+  width: 100%;
+}
+
+/* Container Fluid Override */
+.navbar .container-fluid {
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Desktop Navigation Links */
+.navbar-links-left,
+.navbar-links-right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 20px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  color: inherit;
+  transition: all 0.3s ease;
+  position: relative;
+  height: 70px;
+  border-radius: 0;
+}
+
+/* Transparent state text color */
+.navbar-transparent .nav-link {
+  color: white;
+}
+
+.navbar-transparent .nav-link:hover {
+  background-color: white;
+  color: black;
+}
+
+/* Scrolled state text color */
+.navbar-scrolled .nav-link {
+  color: black;
+}
+
+.navbar-scrolled .nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+/* Active Link Override (always yellowish-orange) */
+.nav-link[style*="background-color: rgb(255, 140, 0)"] {
+  background-color: #FF8C00 !important;
+  color: white !important;
+}
+
+.nav-link[style*="background-color: rgb(255, 140, 0)"]:hover {
+  background-color: #e57c00 !important;
+  color: white !important;
+}
+
+/* CTA Button Styling */
+.cta-button {
+  margin-left: 10px;
+  border-radius: 25px !important;
+  padding: 10px 20px !important;
+  height: auto !important;
+  font-weight: 600;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+
+/* Logo Styling */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* Dropdown Container */
+.dropdown-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-link-text {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link-text::after {
+  content: '▼';
+  margin-left: 8px;
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-container:hover .nav-link-text::after {
+  transform: rotate(180deg);
+}
+
+/* Custom Dropdown Menu */
+.dropdown-menu-custom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  z-index: 1100;
+  border: none;
+}
+
+.dropdown-item-custom {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item-custom:hover {
+  background-color: #FF8C00;
+  color: white;
+  text-decoration: none;
+}
+
+/* Active dropdown item */
+.dropdown-item-custom[style*="background-color: rgb(255, 140, 0)"] {
+  background-color: #FF8C00 !important;
+  color: white !important;
+}
+
+.dropdown-item-custom[style*="background-color: rgb(255, 140, 0)"]:hover {
+  background-color: #e57c00 !important;
+  color: white !important;
+}
+
+/* Mobile Hamburger Menu */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-line {
+  width: 25px;
+  height: 3px;
+  background-color: currentColor;
+  margin: 2px 0;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.navbar-transparent .hamburger-line {
+  background-color: white;
+}
+
+.navbar-scrolled .hamburger-line {
+  background-color: black;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+}
+
+/* Mobile Off-Canvas Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100vh;
+  background-color: white;
+  z-index: 1050;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.mobile-close-btn {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #666;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.mobile-close-btn:hover {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.mobile-menu-content {
+  padding: 20px 0;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 15px 25px;
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #333;
+  text-decoration: none;
+}
+
+/* Active mobile nav link */
+.mobile-nav-link[style*="background-color: rgb(255, 140, 0)"] {
+  background-color: #FF8C00 !important;
+  color: white !important;
+}
+
+.mobile-nav-link[style*="background-color: rgb(255, 140, 0)"]:hover {
+  background-color: #e57c00 !important;
+  color: white !important;
+}
+
+.mobile-service-section {
+  margin: 10px 0;
+}
+
+.mobile-service-title {
+  display: block;
+  padding: 15px 25px;
+  font-weight: 600;
+  color: #666;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-service-item {
+  padding-left: 35px !important;
+  font-size: 15px;
+  color: #555;
+}
+
+.mobile-cta-button {
+  margin: 20px 25px;
+  padding: 12px 20px !important;
+  background-color: #ffc107;
+  color: #212529;
+  text-align: center;
+  border-radius: 25px;
+  font-weight: 600;
+  border: none;
+}
+
+.mobile-cta-button:hover {
+  background-color: #e0a800;
+  color: #212529;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .navbar-links-left,
+  .navbar-links-right,
+  .navbar-logo {
+    display: none !important;
+  }
+  
+  .navbar .container-fluid {
+    justify-content: flex-end;
+  }
+}
+
+/* Ensure proper spacing on larger screens */
+@media (min-width: 992px) {
+  .navbar .d-lg-none {
+    display: none !important;
+  }
+}
+
+/* Extra styles for smooth animations */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar::before,
+  .nav-link,
+  .hamburger-line,
+  .dropdown-item-custom,
+  .mobile-nav-link {
+    transition: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .navbar-scrolled {
+    border-bottom: 2px solid #000;
+  }
+  
+  .dropdown-menu-custom {
+    border: 2px solid #000;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar {
+    display: none;
+  }
+}
